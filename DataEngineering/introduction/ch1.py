@@ -17,3 +17,14 @@ print(data.head(3))
 
 # Show the info of the DataFrame
 print(data.info())
+
+
+# Execute SQL query and load results into a DataFrame
+data = pd.read_sql("""
+SELECT * FROM "Customer"
+INNER JOIN "Order"
+ON "Order"."customer_id"="Customer"."id"
+""", db_engine)
+
+# Show the id column of data
+print(data.id)
